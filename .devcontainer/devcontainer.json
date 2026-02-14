@@ -1,0 +1,27 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the
+// README at: https://github.com/devcontainers/templates/tree/main/src/debian
+{
+	"name": "Debian",
+	"features": {
+		"ghcr.io/nils-geistmann/devcontainers-features/create-remote-user:0": {
+			"passwordLessSudo": true
+		},
+		"ghcr.io/nils-geistmann/devcontainers-features/zsh:0": {
+			"defaultUser": true
+		}
+	},
+	"build": {
+		"context": "..",
+		"dockerfile": "Dockerfile",
+		"args": {
+			"OS_VERSION": "trixie",
+			"IMAGE": "mcr.microsoft.com/devcontainers/base"
+		}
+	},
+	"mounts": [
+		"source=${localWorkspaceFolder}/.devcontainer/zshrc,target=/home/vscode/.zshrc,type=bind",
+		"source=${localEnv:HOME}${localEnv:USERPROFILE}/.config/goose/,target=/home/vscode/.config/goose/,type=bind,consistency=cached"
+	],
+	"remoteUser": "vscode",
+	"postCreateCommand": "curl -fsSL https://github.com/block/goose/releases/download/stable/download_cli.sh | CONFIGURE=false bash"
+}
